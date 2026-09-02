@@ -1,0 +1,24 @@
+.header {
+  border-bottom: 1px solid var(--rule);
+  padding: 1.1rem 0;
+}
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.wordmark {
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+}
+.nav {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+.nav a:hover {
+  color: var(--moss-deep);
+}

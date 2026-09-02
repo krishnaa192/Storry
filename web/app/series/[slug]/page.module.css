@@ -1,0 +1,44 @@
+.head {
+  max-width: var(--measure-wide);
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 2rem;
+}
+.status {
+  font-size: 0.8rem;
+  color: var(--gilt);
+  margin-bottom: 0.75rem;
+}
+.title {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  margin: 0 0 1rem;
+}
+.desc {
+  color: var(--ash);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 38rem;
+}
+.chapters {
+  max-width: var(--measure-wide);
+  margin: 0 auto;
+  padding: 1rem 1.5rem 4rem;
+}
+.chapterRow {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.5rem 0;
+  align-items: baseline;
+}
+.chapterNum {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--gilt);
+  flex-shrink: 0;
+  width: 5.5rem;
+}
+.chapterTitle {
+  font-size: 1.3rem;
+}
+.chapterRow:hover .chapterTitle {
+  color: var(--moss-deep);
+}

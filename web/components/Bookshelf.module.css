@@ -1,0 +1,51 @@
+.shelf {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 22rem;
+}
+.spines {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.35rem;
+  padding: 0 0.25rem;
+}
+.spine {
+  flex: 1;
+  min-width: 0.9rem;
+  border-radius: 2px 2px 0 0;
+  position: relative;
+  transition: transform 160ms ease, flex-basis 160ms ease;
+  writing-mode: vertical-rl;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 0.5rem;
+  overflow: hidden;
+}
+.spine:hover {
+  transform: translateY(-6px);
+}
+.spineLabel {
+  font-size: 0.68rem;
+  color: var(--paper);
+  opacity: 0.85;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-height: 100%;
+}
+.plank {
+  height: 10px;
+  background: var(--ink-soft);
+  border-radius: 1px;
+}
+
+@media (max-width: 720px) {
+  .shelf {
+    min-height: 14rem;
+  }
+  .spineLabel {
+    display: none;
+  }
+}

@@ -1,0 +1,21 @@
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.5rem 0;
+}
+.title {
+  font-size: 1.3rem;
+}
+.row:hover .title {
+  color: var(--moss-deep);
+}
+.desc {
+  color: var(--ash);
+  font-size: 0.95rem;
+  max-width: 38rem;
+}
+.status {
+  font-size: 0.75rem;
+  color: var(--gilt);
+}

@@ -1,0 +1,56 @@
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 18rem;
+  gap: 2.5rem;
+}
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+.main textarea {
+  min-height: 24rem;
+}
+.sidebar {
+  display: flex;
+  flex-direction: column;
+}
+.sidebarCard {
+  border: 1px solid var(--rule);
+  padding: 1.25rem;
+  border-radius: 2px;
+  margin-bottom: 1.25rem;
+}
+.sidebarCardTitle {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--ash);
+  margin-bottom: 0.9rem;
+}
+.checkboxRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+.previewToggle {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--moss-deep);
+  background: none;
+  border: none;
+  padding: 0;
+  margin-bottom: 1rem;
+}
+.savedNote {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--moss-deep);
+}

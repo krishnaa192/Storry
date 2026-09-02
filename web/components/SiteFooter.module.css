@@ -1,0 +1,14 @@
+.footer {
+  border-top: 1px solid var(--rule);
+  margin-top: 5rem;
+  padding: 2rem 0 3rem;
+  font-size: 0.85rem;
+  color: var(--ash);
+}
+.inner {
+  display: flex;
+  justify-content: space-between;
+}
+.inner a:hover {
+  color: var(--moss-deep);
+}

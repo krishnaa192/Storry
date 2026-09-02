@@ -1,0 +1,59 @@
+.head {
+  padding: 3.5rem 0 2rem;
+}
+.title {
+  font-size: 2.4rem;
+  margin: 0 0 0.5rem;
+}
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.filterLink {
+  font-size: 0.85rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: var(--ash);
+}
+.filterLinkActive {
+  border-color: var(--moss);
+  color: var(--moss-deep);
+}
+.sortForm {
+  display: flex;
+}
+.sortSelect {
+  font-size: 0.85rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+  border-radius: 2px;
+}
+.empty {
+  padding: 4rem 0;
+  color: var(--ash);
+  text-align: center;
+}
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 3rem 0;
+  font-size: 0.85rem;
+}
+.pagination a, .pagination span {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}

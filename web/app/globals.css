@@ -1,0 +1,248 @@
+/* ---- Design tokens -------------------------------------------------------
+   Palette chosen deliberately against the generic "warm cream + terracotta"
+   AI-default: an ink/paper base with a book-cloth moss green and a sparing
+   gilt-edge gold, evoking bound books rather than a SaaS landing page.
+   Fonts use system stacks (no external font fetches) - a literary serif
+   for reading content, a plain sans for interface chrome.
+----------------------------------------------------------------------- */
+:root {
+  --ink: #1c1a16;
+  --ink-soft: #2a2721;
+  --paper: #ede8dc;
+  --paper-raised: #f4f0e6;
+  --moss: #4b5d45;
+  --moss-deep: #37452f;
+  --gilt: #a9812f;
+  --ash: #8a8377;
+  --ash-light: #b9b2a2;
+  --rule: #d8d1c0;
+  --error: #9a3b3b;
+
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Times New Roman', serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --measure: 34rem;
+  --measure-wide: 42rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--moss);
+  outline-offset: 3px;
+}
+
+.sans {
+  font-family: var(--font-sans);
+}
+
+.container {
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.container-narrow {
+  max-width: var(--measure-wide);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ---- Buttons -------------------------------------------------------- */
+
+.btn {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn-primary:hover {
+  background: var(--moss-deep);
+}
+
+.btn-secondary {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.btn-secondary:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-danger {
+  border-color: var(--error);
+  color: var(--error);
+}
+.btn-danger:hover {
+  background: var(--error);
+  color: var(--paper-raised);
+}
+
+.btn-small {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.8rem;
+}
+
+/* ---- Form fields ------------------------------------------------------ */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+}
+
+.field label {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--ash);
+}
+
+.field input[type='text'],
+.field input[type='email'],
+.field input[type='password'],
+.field input[type='number'],
+.field input[type='datetime-local'],
+.field textarea,
+.field select {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+  color: var(--ink);
+  border-radius: 2px;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 8rem;
+  font-family: var(--font-serif);
+  line-height: 1.6;
+}
+
+.field-row {
+  display: flex;
+  gap: 1rem;
+}
+.field-row > .field {
+  flex: 1;
+}
+
+/* ---- Reading content (post body) -------------------------------------- */
+
+.prose {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+.prose p {
+  margin: 0 0 1.4em;
+}
+.prose h2 {
+  font-size: 1.5rem;
+  margin: 2em 0 0.7em;
+}
+.prose blockquote {
+  margin: 1.6em 0;
+  padding-left: 1.2rem;
+  border-left: 2px solid var(--moss);
+  font-style: italic;
+  color: var(--ink);
+}
+.prose img, .prose video {
+  margin: 2em 0;
+  width: 100%;
+  border-radius: 2px;
+}
+.prose audio {
+  width: 100%;
+  margin: 1.5em 0;
+}
+.prose hr {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 2.5em auto;
+  width: 3rem;
+}
+.prose a {
+  color: var(--moss-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose--poetry p {
+  white-space: pre-wrap;
+  margin: 0 0 1.6em;
+}
+
+.prose--quote {
+  font-size: 1.6rem;
+  font-style: italic;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ---- Rule-divided lists (used instead of shadowed cards) --------------- */
+
+.rule-list {
+  border-top: 1px solid var(--rule);
+}
+.rule-list > * {
+  border-bottom: 1px solid var(--rule);
+}

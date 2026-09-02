@@ -1,0 +1,19 @@
+{
+  "name": "writing-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Monorepo: NestJS CMS API (/api) + Next.js public site & admin dashboard (/web)",
+  "scripts": {
+    "install:all": "npm install --prefix api && npm install --prefix web",
+    "seed": "npm run seed --prefix api",
+    "dev:api": "npm run start:dev --prefix api",
+    "dev:web": "npm run dev --prefix web",
+    "dev": "npx concurrently -n api,web -c green,cyan \"npm run dev:api\" \"npm run dev:web\"",
+    "build": "npm run build --prefix api && npm run build --prefix web",
+    "start:api": "npm run start:prod --prefix api",
+    "start:web": "npm run start --prefix web"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

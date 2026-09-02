@@ -1,0 +1,16 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.tab {
+  font-size: 0.9rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+.tab:hover {
+  border-color: var(--moss);
+  color: var(--moss-deep);
+}

@@ -1,0 +1,12 @@
+.form input {
+  font-size: 0.85rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+  border-radius: 2px;
+  width: 11rem;
+}
+.form input:focus {
+  width: 15rem;
+  transition: width 180ms ease;
+}
