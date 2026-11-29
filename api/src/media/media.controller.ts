@@ -1,3 +1,4 @@
+
 import {
   Controller,
   Delete,
@@ -11,12 +12,21 @@ import {
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
-import { extname } from 'path';
+import { extname, join } from 'path';
+import { existsSync, mkdirSync } from 'fs';
 import { v4 as uuid } from 'uuid';
 import { MediaService } from './media.service';
 import { MediaType } from '../common/enums/media-type.enum';
 
-const MEDIA_DIR = process.env.MEDIA_DIR || 'media-storage';
+const MEDIA_DIR = process.env.MEDIA_DIR
+  ? process.env.MEDIA_DIR
+  : process.env.VERCEL
+    ? '/tmp/media-storage'
+    : join(process.cwd(), 'media-storage');
+
+if (!existsSync(MEDIA_DIR)) {
+  mkdirSync(MEDIA_DIR, { recursive: true });
+}
 
 @Controller('admin/media')
 export class MediaController {
@@ -31,10 +41,13 @@ export class MediaController {
           cb(null, `${uuid()}${extname(file.originalname)}`);
         },
       }),
-      limits: { fileSize: 200 * 1024 * 1024 }, // 200MB, generous for audio/video
+      limits: { fileSize: 200 * 1024 * 1024 },
     }),
   )
-  upload(@UploadedFile() file: Express.Multer.File, @Body('altText') altText?: string) {
+  upload(
+    @UploadedFile() file: Express.Multer.File,
+    @Body('altText') altText?: string,
+  ) {
     return this.mediaService.save(file, altText);
   }
 
