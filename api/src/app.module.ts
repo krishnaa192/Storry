@@ -1,3 +1,4 @@
+
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -25,6 +26,14 @@ import { User } from './users/user.entity';
 
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 
+const MEDIA_DIR = process.env.MEDIA_DIR
+  ? process.env.MEDIA_DIR.startsWith('/')
+    ? process.env.MEDIA_DIR
+    : join(process.cwd(), process.env.MEDIA_DIR)
+  : process.env.VERCEL
+    ? '/tmp/media-storage'
+    : join(process.cwd(), 'media-storage');
+
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
@@ -45,7 +54,7 @@ import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
             password: config.get<string>('DB_PASSWORD', 'postgres'),
             database: config.get<string>('DB_DATABASE', 'writing_platform'),
             entities,
-            synchronize: true, // fine for this project's scale; swap for migrations in real prod
+            synchronize: true,
           };
         }
 
@@ -58,9 +67,8 @@ import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
       },
     }),
 
-    // Serves uploaded images/audio/video directly from disk at /media-files/*
     ServeStaticModule.forRoot({
-      rootPath: join(process.cwd(), process.env.MEDIA_DIR || 'media-storage'),
+      rootPath: MEDIA_DIR,
       serveRoot: '/media-files',
     }),
 
@@ -75,8 +83,6 @@ import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
     DashboardModule,
   ],
   providers: [
-    // Every /admin/* route requires a valid JWT by default (see JwtAuthGuard);
-    // public reading routes opt out with @Public().
     { provide: APP_GUARD, useClass: JwtAuthGuard },
   ],
 })
