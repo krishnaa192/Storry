@@ -17,17 +17,13 @@ import { existsSync, mkdirSync } from 'fs';
 import { v4 as uuid } from 'uuid';
 import { MediaService } from './media.service';
 import { MediaType } from '../common/enums/media-type.enum';
-
-const MEDIA_DIR = process.env.MEDIA_DIR
-  ? process.env.MEDIA_DIR
-  : process.env.VERCEL
-    ? '/tmp/media-storage'
-    : join(process.cwd(), 'media-storage');
+const MEDIA_DIR = process.env.VERCEL
+  ? '/tmp/media-storage'
+  : process.env.MEDIA_DIR || join(process.cwd(), 'media-storage');
 
 if (!existsSync(MEDIA_DIR)) {
   mkdirSync(MEDIA_DIR, { recursive: true });
 }
-
 @Controller('admin/media')
 export class MediaController {
   constructor(private readonly mediaService: MediaService) {}
