@@ -26,12 +26,12 @@ import { User } from './users/user.entity';
 
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 
-const MEDIA_DIR = process.env.MEDIA_DIR
-  ? process.env.MEDIA_DIR.startsWith('/')
-    ? process.env.MEDIA_DIR
-    : join(process.cwd(), process.env.MEDIA_DIR)
-  : process.env.VERCEL
-    ? '/tmp/media-storage'
+const MEDIA_DIR = process.env.VERCEL
+  ? '/tmp/media-storage'
+  : process.env.MEDIA_DIR
+    ? process.env.MEDIA_DIR.startsWith('/')
+      ? process.env.MEDIA_DIR
+      : join(process.cwd(), process.env.MEDIA_DIR)
     : join(process.cwd(), 'media-storage');
 
 @Module({
@@ -48,19 +48,26 @@ const MEDIA_DIR = process.env.MEDIA_DIR
         if (dbType === 'postgres') {
           return {
             type: 'postgres' as const,
-            host: config.get<string>('DB_HOST', 'localhost'),
-            port: Number(config.get<string>('DB_PORT', '5432')),
-            username: config.get<string>('DB_USERNAME', 'postgres'),
-            password: config.get<string>('DB_PASSWORD', 'postgres'),
-            database: config.get<string>('DB_DATABASE', 'writing_platform'),
+            host: config.get<string>('DB_HOST'),
+            port: Number(config.get<string>('DB_PORT', '6543')),
+            username: config.get<string>('DB_USERNAME'),
+            password: config.get<string>('DB_PASSWORD'),
+            database: config.get<string>('DB_DATABASE', 'postgres'),
             entities,
             synchronize: true,
+            ssl: { rejectUnauthorized: false },
+            extra: {
+              max: 1,
+            },
           };
         }
 
         return {
           type: 'better-sqlite3' as const,
-          database: config.get<string>('DB_DATABASE', 'writing-platform.sqlite'),
+          database: config.get<string>(
+            'DB_DATABASE',
+            'writing-platform.sqlite',
+          ),
           entities,
           synchronize: true,
         };
