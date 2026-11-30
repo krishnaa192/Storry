@@ -18,7 +18,10 @@ import { Tag } from '../../tags/entities/tag.entity';
 import { Series } from '../../series/entities/series.entity';
 import { User } from '../../users/user.entity';
 import { View } from '../../views/entities/view.entity';import { DATE_TYPE } from '../../common/db_types';
+<<<<<<< HEAD
 
+=======
+>>>>>>> 6235e69 (done)
 // The single content model behind every kind of writing on the site.
 // `type` distinguishes story/poem/thought/essay/quote so the reading page
 // can render each appropriately without needing a separate table per type -
@@ -91,13 +94,20 @@ export class Post {
 
   // When status = published, this is when it went live (used for sorting
   // and for "publicationDate" shown on the site).
+<<<<<<< HEAD
 @Column({ type: DATE_TYPE, nullable: true })
 publishedAt: Date | null;
 
 @Column({ type: DATE_TYPE, nullable: true })
 scheduledFor: Date | null;
 
+=======
+@Column({ type: 'timestamptz', nullable: true })
+publishedAt: Date | null;
+>>>>>>> 6235e69 (done)
 
+@Column({ type: 'timestamptz', nullable: true })
+scheduledFor: Date | null;
   @OneToMany(() => View, (view) => view.post)
   views: View[];
 

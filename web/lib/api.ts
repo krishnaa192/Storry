@@ -11,7 +11,11 @@ import type {
 } from './types';
 
 const API_URL =
+<<<<<<< HEAD
   process.env.API_URL|| 'https://storry-api.vercel.app/api';
+=======
+  process.env.NEXT_PUBLIC_API_URL || '/api';
+>>>>>>> 6235e69 (done)
 
 class ApiError extends Error {
   constructor(public status: number, message: string) {

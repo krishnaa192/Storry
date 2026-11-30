@@ -38,13 +38,31 @@ const MEDIA_DIR = process.env.VERCEL
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
 
-    TypeOrmModule.forRootAsync({
-      imports: [ConfigModule],
-      inject: [ConfigService],
-      useFactory: (config: ConfigService) => {
-        const dbType = config.get<string>('DB_TYPE', 'sqlite');
-        const entities = [Post, Series, Category, Tag, Media, View, User];
+TypeOrmModule.forRootAsync({
+  imports: [ConfigModule],
+  inject: [ConfigService],
+  useFactory: (config: ConfigService) => ({
+    type: 'postgres' as const,
+    url: config.getOrThrow<string>('DATABASE_URL'),
+    entities: [
+      Post,
+      Series,
+      Category,
+      Tag,
+      Media,
+      View,
+      User,
+    ],
+    synchronize: false,
+    ssl: {
+      rejectUnauthorized: false,
+    },
+    retryAttempts: 5,
+    retryDelay: 3000,
+  }),
+}),
 
+<<<<<<< HEAD
         if (dbType === 'postgres') {
           return {
             type: 'postgres' as const,
@@ -73,6 +91,8 @@ const MEDIA_DIR = process.env.VERCEL
         };
       },
     }),
+=======
+>>>>>>> 6235e69 (done)
 
     ServeStaticModule.forRoot({
       rootPath: MEDIA_DIR,
