@@ -38,61 +38,29 @@ const MEDIA_DIR = process.env.VERCEL
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
 
-TypeOrmModule.forRootAsync({
-  imports: [ConfigModule],
-  inject: [ConfigService],
-  useFactory: (config: ConfigService) => ({
-    type: 'postgres' as const,
-    url: config.getOrThrow<string>('DATABASE_URL'),
-    entities: [
-      Post,
-      Series,
-      Category,
-      Tag,
-      Media,
-      View,
-      User,
-    ],
-    synchronize: false,
-    ssl: {
-      rejectUnauthorized: false,
-    },
-    retryAttempts: 5,
-    retryDelay: 3000,
-  }),
-}),
-
-<<<<<<< HEAD
-        if (dbType === 'postgres') {
-          return {
-            type: 'postgres' as const,
-            host: config.get<string>('DB_HOST'),
-            port: Number(config.get<string>('DB_PORT', '6543')),
-            username: config.get<string>('DB_USERNAME'),
-            password: config.get<string>('DB_PASSWORD'),
-            database: config.get<string>('DB_DATABASE', 'postgres'),
-            entities,
-            synchronize: true,
-            ssl: { rejectUnauthorized: false },
-            extra: {
-              max: 1,
-            },
-          };
-        }
-
-        return {
-          type: 'better-sqlite3' as const,
-          database: config.get<string>(
-            'DB_DATABASE',
-            'writing-platform.sqlite',
-          ),
-          entities,
-          synchronize: true,
-        };
-      },
+    TypeOrmModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        type: 'postgres' as const,
+        url: config.getOrThrow<string>('DATABASE_URL'),
+        entities: [
+          Post,
+          Series,
+          Category,
+          Tag,
+          Media,
+          View,
+          User,
+        ],
+        synchronize: false,
+        ssl: {
+          rejectUnauthorized: false,
+        },
+        retryAttempts: 5,
+        retryDelay: 3000,
+      }),
     }),
-=======
->>>>>>> 6235e69 (done)
 
     ServeStaticModule.forRoot({
       rootPath: MEDIA_DIR,

@@ -7,22 +7,17 @@ import { AppModule } from './app.module';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  app.enableCors({
-<<<<<<< HEAD
-  origin: ['https://storry-beta.vercel.app', 'http://localhost:3000'],
+app.enableCors({
+  origin: [
+    'http://localhost:3002',
+    'http://localhost:3000',
+    'https://storry-api.vercel.app', 'https://storry-beta.vercel.app/',
+  ],
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true,
 });
-=======
-    origin: [
-      'http://localhost:3002',
-      'https://storry-2n3cqh8fo-krishna-updhyay-s-projects.vercel.app/',
-    ],
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    credentials: true,
-  });
->>>>>>> 6235e69 (done)
+   
 
   app.setGlobalPrefix('api');
 

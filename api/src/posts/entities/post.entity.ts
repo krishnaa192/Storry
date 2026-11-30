@@ -1,3 +1,4 @@
+
 import {
   Column,
   CreateDateColumn,
@@ -11,22 +12,15 @@ import {
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
+
 import { ContentType } from '../../common/enums/content-type.enum';
 import { PostStatus } from '../../common/enums/post-status.enum';
 import { Category } from '../../categories/entities/category.entity';
 import { Tag } from '../../tags/entities/tag.entity';
 import { Series } from '../../series/entities/series.entity';
 import { User } from '../../users/user.entity';
-import { View } from '../../views/entities/view.entity';import { DATE_TYPE } from '../../common/db_types';
-<<<<<<< HEAD
+import { View } from '../../views/entities/view.entity';
 
-=======
->>>>>>> 6235e69 (done)
-// The single content model behind every kind of writing on the site.
-// `type` distinguishes story/poem/thought/essay/quote so the reading page
-// can render each appropriately without needing a separate table per type -
-// this is what lets new content types be added later (interviews, letters,
-// journals...) without a schema rebuild.
 @Entity('posts')
 @Index(['status', 'publishedAt'])
 export class Post {
@@ -42,7 +36,6 @@ export class Post {
   @Column({ type: 'simple-enum', enum: ContentType })
   type: ContentType;
 
-  // Stored as HTML produced by the editor.
   @Column({ type: 'text' })
   content: string;
 
@@ -58,14 +51,16 @@ export class Post {
   @Column({ default: false })
   featured: boolean;
 
-  // Auto-computed on save from `content` - see posts.service.ts.
   @Column({ type: 'int', default: 1 })
   readingTimeMinutes: number;
 
   @Column({ type: 'int', default: 0 })
   viewsCount: number;
 
-  @ManyToOne(() => Category, (category) => category.posts, { nullable: true, onDelete: 'SET NULL' })
+  @ManyToOne(() => Category, (category) => category.posts, {
+    nullable: true,
+    onDelete: 'SET NULL',
+  })
   category: Category | null;
 
   @Column({ type: 'varchar', nullable: true })
@@ -75,8 +70,10 @@ export class Post {
   @JoinTable({ name: 'post_tags' })
   tags: Tag[];
 
-  // Only set when this post is a chapter within a series.
-  @ManyToOne(() => Series, (series) => series.chapters, { nullable: true, onDelete: 'SET NULL' })
+  @ManyToOne(() => Series, (series) => series.chapters, {
+    nullable: true,
+    onDelete: 'SET NULL',
+  })
   series: Series | null;
 
   @Column({ type: 'varchar', nullable: true })
@@ -92,22 +89,12 @@ export class Post {
   @Column({ type: 'varchar', nullable: true })
   authorId: string | null;
 
-  // When status = published, this is when it went live (used for sorting
-  // and for "publicationDate" shown on the site).
-<<<<<<< HEAD
-@Column({ type: DATE_TYPE, nullable: true })
-publishedAt: Date | null;
+  @Column({ type: 'timestamptz', nullable: true })
+  publishedAt: Date | null;
 
-@Column({ type: DATE_TYPE, nullable: true })
-scheduledFor: Date | null;
+  @Column({ type: 'timestamptz', nullable: true })
+  scheduledFor: Date | null;
 
-=======
-@Column({ type: 'timestamptz', nullable: true })
-publishedAt: Date | null;
->>>>>>> 6235e69 (done)
-
-@Column({ type: 'timestamptz', nullable: true })
-scheduledFor: Date | null;
   @OneToMany(() => View, (view) => view.post)
   views: View[];
 
