@@ -10,9 +10,7 @@ import type {
   Tag,
 } from './types';
 
-const API_URL =
-
-  process.env.NEXT_PUBLIC_API_URL|| 'https://storry-api.vercel.app/api';
+const API_URL = 'https://storry-api.vercel.app/api';
 
 class ApiError extends Error {
   constructor(public status: number, message: string) {
