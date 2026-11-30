@@ -17,7 +17,7 @@ import { Category } from '../../categories/entities/category.entity';
 import { Tag } from '../../tags/entities/tag.entity';
 import { Series } from '../../series/entities/series.entity';
 import { User } from '../../users/user.entity';
-import { View } from '../../views/entities/view.entity';
+import { View } from '../../views/entities/view.entity';import { DATE_TYPE } from '../../common/db_types';
 
 // The single content model behind every kind of writing on the site.
 // `type` distinguishes story/poem/thought/essay/quote so the reading page
@@ -91,13 +91,12 @@ export class Post {
 
   // When status = published, this is when it went live (used for sorting
   // and for "publicationDate" shown on the site).
-  @Column({ type: 'datetime', nullable: true })
-  publishedAt: Date | null;
+@Column({ type: DATE_TYPE, nullable: true })
+publishedAt: Date | null;
 
-  // When status = scheduled, a background job (see scheduled-publish task
-  // in posts.service.ts) flips status -> published once this passes.
-  @Column({ type: 'datetime', nullable: true })
-  scheduledFor: Date | null;
+@Column({ type: DATE_TYPE, nullable: true })
+scheduledFor: Date | null;
+
 
   @OneToMany(() => View, (view) => view.post)
   views: View[];
